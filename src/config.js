@@ -13,6 +13,8 @@ export default {
   // Public VP ledger (separate Vercel + Upstash — never forum Redis)
   vortietyEconomyUrl:
     process.env.VORTIETY_ECONOMY_URL || "https://vortiety-economy.vercel.app",
+  // auto = cloud then local fallback · cloud = cloud only · local = file ledger only
+  economyMode: process.env.ECONOMY_MODE || "auto",
   // Must match ECONOMY_SECRET on the vortiety-economy Vercel project
   economySecret:
     process.env.ECONOMY_SECRET ||

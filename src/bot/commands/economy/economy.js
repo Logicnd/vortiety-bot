@@ -365,7 +365,7 @@ async function runBind(interaction, discordId) {
         "2. Click the **VP · bind** chip",
         `3. Paste the code (expires in ~${mins} min)`,
         "",
-        "_Same cloud wallet as Discord — no popup URL setup._",
+        "_Cloud wallet when vortiety-economy is up; local fallback only works on this bot host._",
       ].join("\n"),
       economyEmbedStyle({ color: VORTEX_GOLD }),
     ),
