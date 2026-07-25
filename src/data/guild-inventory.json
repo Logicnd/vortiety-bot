@@ -1,0 +1,280 @@
+{
+  "scannedAt": "2026-07-25T17:40:01.024Z",
+  "guild": {
+    "id": "1517274041910694038",
+    "name": "Vortiety",
+    "ownerId": "1001540373623087204",
+    "premiumTier": 0,
+    "premiumSubscriptionCount": 0
+  },
+  "frozen": {
+    "categoryId": "1517286604052365392",
+    "channelIds": [
+      "1517286649506304170",
+      "1518173775068139650",
+      "1518536526969962506"
+    ]
+  },
+  "categories": [
+    {
+      "id": "1517288298534404096",
+      "name": "📌 START",
+      "type": "category",
+      "parentId": null,
+      "position": 0,
+      "topic": null
+    },
+    {
+      "id": "1517274042451890337",
+      "name": "💬 COMMUNITY",
+      "type": "category",
+      "parentId": null,
+      "position": 1,
+      "topic": null
+    },
+    {
+      "id": "1524883360344969447",
+      "name": "🤖 VORTALITY",
+      "type": "category",
+      "parentId": null,
+      "position": 2,
+      "topic": null
+    },
+    {
+      "id": "1517286604052365392",
+      "name": "🟪 VORTEX",
+      "type": "category",
+      "parentId": null,
+      "position": 3,
+      "topic": null
+    },
+    {
+      "id": "1524883365424271495",
+      "name": "🔧 STAFF",
+      "type": "category",
+      "parentId": null,
+      "position": 4,
+      "topic": null
+    }
+  ],
+  "channels": [
+    {
+      "id": "1517274042451890339",
+      "name": "・chat",
+      "type": "text",
+      "parentId": "1517274042451890337",
+      "position": 0,
+      "topic": "General Vortiety chat"
+    },
+    {
+      "id": "1517288356701012038",
+      "name": "・start-here",
+      "type": "text",
+      "parentId": "1517288298534404096",
+      "position": 0,
+      "topic": "New here? Read the pin · install Vortex07 · run /link"
+    },
+    {
+      "id": "1517289668868309052",
+      "name": "・commands",
+      "type": "text",
+      "parentId": "1524883360344969447",
+      "position": 0,
+      "topic": "Vortality slash commands ONLY"
+    },
+    {
+      "id": "1518173775068139650",
+      "name": "・devlog",
+      "type": "text",
+      "parentId": "1517286604052365392",
+      "position": 0,
+      "topic": "Internal dev progress."
+    },
+    {
+      "id": "1520446721656623285",
+      "name": "・mod-log",
+      "type": "text",
+      "parentId": "1524883365424271495",
+      "position": 0,
+      "topic": "Moderation audit trail"
+    },
+    {
+      "id": "1517288150257369199",
+      "name": "・suggestions",
+      "type": "forum",
+      "parentId": "1524883360344969447",
+      "position": 1,
+      "topic": "Feature ideas for Vortex07 and Vortality."
+    },
+    {
+      "id": "1517292341772288192",
+      "name": "・rules",
+      "type": "text",
+      "parentId": "1517288298534404096",
+      "position": 1,
+      "topic": null
+    },
+    {
+      "id": "1518536526969962506",
+      "name": "・progress",
+      "type": "text",
+      "parentId": "1517286604052365392",
+      "position": 1,
+      "topic": null
+    },
+    {
+      "id": "1524879806611591309",
+      "name": "・showcase",
+      "type": "text",
+      "parentId": "1517274042451890337",
+      "position": 1,
+      "topic": "Flex your Vortex07 profile · VP cosmetics · screenshots"
+    },
+    {
+      "id": "1524883436001689640",
+      "name": "・bot-debug",
+      "type": "text",
+      "parentId": "1524883365424271495",
+      "position": 1,
+      "topic": "Vortality bot debug output"
+    },
+    {
+      "id": "1517286649506304170",
+      "name": "・announcements",
+      "type": "text",
+      "parentId": "1517286604052365392",
+      "position": 2,
+      "topic": null
+    },
+    {
+      "id": "1519313239056453713",
+      "name": "・updates",
+      "type": "text",
+      "parentId": "1524883360344969447",
+      "position": 2,
+      "topic": "Vortex07 extension changelog"
+    },
+    {
+      "id": "1520184858511540364",
+      "name": "・announcements",
+      "type": "text",
+      "parentId": "1517288298534404096",
+      "position": 2,
+      "topic": null
+    },
+    {
+      "id": "1524879851264413809",
+      "name": "・help",
+      "type": "text",
+      "parentId": "1517274042451890337",
+      "position": 2,
+      "topic": "Install · /link · /economy support"
+    },
+    {
+      "id": "1519321579912298646",
+      "name": "・leaks",
+      "type": "text",
+      "parentId": "1524883360344969447",
+      "position": 3,
+      "topic": "Booster + Dev previews — do not repost outside Vortiety"
+    },
+    {
+      "id": "1524883404670369842",
+      "name": "・economy",
+      "type": "text",
+      "parentId": "1524883360344969447",
+      "position": 4,
+      "topic": "Vertex Points · balances · shop talk"
+    },
+    {
+      "id": "1530611389360635995",
+      "name": "・vortex07-setup",
+      "type": "text",
+      "parentId": "1524883360344969447",
+      "position": 5,
+      "topic": null
+    }
+  ],
+  "roles": [
+    {
+      "id": "1517313029165944862",
+      "name": "Bot",
+      "color": "#1f1f1f",
+      "colorInt": 2039583,
+      "hoist": true,
+      "mentionable": false,
+      "managed": false,
+      "position": 8
+    },
+    {
+      "id": "1517312470459486319",
+      "name": "Owner",
+      "color": "#f5cd2f",
+      "colorInt": 16108847,
+      "hoist": true,
+      "mentionable": true,
+      "managed": false,
+      "position": 7
+    },
+    {
+      "id": "1517310030326534154",
+      "name": "Admin",
+      "color": "#e74c3c",
+      "colorInt": 15158332,
+      "hoist": true,
+      "mentionable": false,
+      "managed": false,
+      "position": 6
+    },
+    {
+      "id": "1523069449685434439",
+      "name": "Dev",
+      "color": "#4a9e8c",
+      "colorInt": 4890252,
+      "hoist": true,
+      "mentionable": false,
+      "managed": false,
+      "position": 5
+    },
+    {
+      "id": "1517293272026841258",
+      "name": "Moderator",
+      "color": "#3498db",
+      "colorInt": 3447003,
+      "hoist": true,
+      "mentionable": false,
+      "managed": false,
+      "position": 4
+    },
+    {
+      "id": "1517312898743931002",
+      "name": "Member",
+      "color": "#99aab5",
+      "colorInt": 10070709,
+      "hoist": false,
+      "mentionable": false,
+      "managed": false,
+      "position": 3
+    },
+    {
+      "id": "1524877416592314460",
+      "name": "Linked",
+      "color": "#6e5cb0",
+      "colorInt": 7232688,
+      "hoist": false,
+      "mentionable": false,
+      "managed": false,
+      "position": 2
+    },
+    {
+      "id": "1517284908370890976",
+      "name": "Vortality",
+      "color": "#5c4a9e",
+      "colorInt": 6048414,
+      "hoist": false,
+      "mentionable": false,
+      "managed": true,
+      "position": 1
+    }
+  ]
+}

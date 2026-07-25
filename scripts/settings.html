@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Settings - Vortex</title>
+    <link rel="icon" type="image/x-icon" href="/favicon.ico">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/social.css?v=6f1f2f9f">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+    <script nonce="hiRW9WG08AyeJfb57NR6OA">
+        function escapeHtml(s){return String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+
+        const _avatarCache = new Map();
+        const _avatarObserver = new IntersectionObserver(entries => {
+            const toFetch = [];
+            entries.forEach(e => {
+                if (!e.isIntersecting || !e.target.dataset.uid) return;
+                const uid = e.target.dataset.uid;
+                _avatarObserver.unobserve(e.target);
+                if (_avatarCache.has(uid)) {
+                    e.target.src = _avatarCache.get(uid);
+                } else {
+                    toFetch.push(uid);
+                }
+            });
+            if (!toFetch.length) return;
+            fetch(`/api/users/avatar-pictures?ids=${toFetch.join(',')}`)
+                .then(r => r.ok ? r.json() : {})
+                .then(map => {
+                    for (const [uid, dataUri] of Object.entries(map)) {
+                        _avatarCache.set(uid, dataUri);
+                        document.querySelectorAll(`img[data-uid="${uid}"]`).forEach(el => { if (!el.src) el.src = dataUri; });
+                    }
+                })
+                .catch(() => {});
+        }, { rootMargin: '300px' });
+        function avatarImgEl(userId, username, className) {
+            const img = document.createElement('img');
+            img.className = className;
+            img.alt = username;
+            img.dataset.uid = String(userId);
+            _avatarObserver.observe(img);
+            return img;
+        }
+        function refreshAvatarForUser(userId) {
+            const uid = String(userId);
+            _avatarCache.delete(uid);
+            fetch(`/api/users/avatar-pictures?ids=${uid}`)
+                .then(r => r.ok ? r.json() : {})
+                .then(map => {
+                    const dataUri = map[uid];
+                    if (dataUri) {
+                        _avatarCache.set(uid, dataUri);
+                        document.querySelectorAll(`img[data-uid="${uid}"]`).forEach(el => { el.src = dataUri; });
+                    }
+                })
+                .catch(() => {});
+        }
+    </script>
+    <script nonce="hiRW9WG08AyeJfb57NR6OA" defer src="/js/fingerprint.js?v=6f1f2f9f"></script>
+    <script nonce="hiRW9WG08AyeJfb57NR6OA" defer src="/js/social.js?v=6f1f2f9f"></script>
+    <script nonce="hiRW9WG08AyeJfb57NR6OA" async src="https://www.googletagmanager.com/gtag/js?id=G-0GFT0YCFV9"></script>
+    <script nonce="hiRW9WG08AyeJfb57NR6OA">window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-0GFT0YCFV9');</script>
+    
+</head>
+<body>
+
+<nav class="navbar">
+    <a class="navbar-logo" href="/home">Vortex</a>
+    <div class="navbar-search">
+        <form action="/search" method="get" id="search-form">
+            <input type="text" name="q" id="search-input" placeholder="Search players...">
+            <button type="submit">Search</button>
+        </form>
+    </div>
+    <div class="navbar-actions">
+        <a class="btn-download-nav" href="/catalog">Catalog</a>
+        <a class="btn-download-nav" href="/download">Download</a>
+        <a class="btn-discord" href="https://discord.gg/ncNzKqeJrh" target="_blank" rel="noopener">Discord</a>
+        <a class="btn-signout-sm" id="my-profile-btn" href="#">Profile</a>
+        <a class="btn-signout-sm" href="/settings" style="text-decoration:none;">Settings</a>
+        <button class="btn-signout-sm" id="logout-btn">Sign out</button>
+    </div>
+</nav>
+
+
+<div class="page">
+    <h1 class="page-title">Account Settings</h1>
+
+    <div class="settings-section">
+        <h2>Email</h2>
+        <p class="error" id="email-err" hidden></p>
+        <p class="success" id="email-success" hidden></p>
+
+        <div id="email-status-section" style="margin-bottom: 1rem;">
+            <p><strong>Current Email:</strong> <span id="current-email"></span></p>
+            <p id="verification-status" style="font-size: 0.875rem;"></p>
+        </div>
+
+        <div id="verify-section" hidden style="margin-bottom: 1.5rem;">
+            <p style="font-size: 0.875rem; color: #666; margin-bottom: 0.75rem;">Send a verification email to confirm your email address.</p>
+            <button id="send-verify-btn" class="btn-primary" type="button">Send Verification Email</button>
+        </div>
+
+        <form id="email-form" hidden>
+            <label for="new-email">Change Email Address</label>
+            <div class="settings-field">
+                <input id="new-email" name="email" type="email" placeholder="New email address" required>
+            </div>
+            <div class="settings-field">
+                <input id="email-password" name="password" type="password" placeholder="Confirm with your password" autocomplete="current-password" required>
+            </div>
+            <button class="btn-primary" type="submit">Change Email</button>
+        </form>
+    </div>
+
+    <hr class="section-sep">
+
+    <div class="settings-section">
+        <h2>Password</h2>
+        <p class="error" id="password-err" hidden></p>
+        <p class="success" id="password-success" hidden></p>
+        <form id="password-form">
+            <div class="settings-field">
+                <label for="current-password">Current Password</label>
+                <input id="current-password" name="current_password" type="password" autocomplete="current-password" required>
+            </div>
+            <div class="settings-field">
+                <label for="new-password">New Password</label>
+                <input id="new-password" name="new_password" type="password" autocomplete="new-password" required>
+            </div>
+            <div class="settings-field">
+                <label for="confirm-password">Confirm Password</label>
+                <input id="confirm-password" name="confirm_password" type="password" autocomplete="new-password" required>
+            </div>
+            <div class="input-button-row">
+                <button class="btn-primary" type="submit">Update Password</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<style nonce="hiRW9WG08AyeJfb57NR6OA">
+    .settings-section {
+        margin-bottom: 2rem;
+    }
+
+    .settings-section h2 {
+        font-size: 1rem;
+        font-weight: 600;
+        margin-bottom: 1rem;
+        color: #333;
+    }
+
+    .settings-section form {
+        display: flex;
+        flex-direction: column;
+        gap: 0.75rem;
+    }
+
+    .settings-section form > label {
+        font-size: 0.9375rem;
+        font-weight: 500;
+        color: #333;
+    }
+
+    .input-button-row {
+        display: flex;
+        gap: 0.5rem;
+        align-items: center;
+    }
+
+    .input-button-row input {
+        flex: 1;
+        padding: 0.5rem 0.75rem;
+        border: 1px solid #ddd;
+        border-radius: 4px;
+        font-family: inherit;
+        font-size: 0.9375rem;
+        color: #111;
+    }
+
+    .input-button-row input:focus {
+        outline: none;
+        border-color: #111;
+    }
+
+    .input-button-row button {
+        flex: 0 0 auto;
+    }
+
+    .settings-field {
+        display: flex;
+        flex-direction: column;
+        gap: 0.5rem;
+    }
+
+    .settings-field label {
+        font-size: 0.9375rem;
+        font-weight: 500;
+        color: #333;
+    }
+
+    .settings-field input {
+        padding: 0.5rem 0.75rem;
+        border: 1px solid #ddd;
+        border-radius: 4px;
+        font-family: inherit;
+        font-size: 0.9375rem;
+        color: #111;
+    }
+
+    .settings-field input:focus {
+        outline: none;
+        border-color: #111;
+    }
+
+    .error {
+        color: #dc3545;
+        font-size: 0.875rem;
+        margin: 0;
+    }
+
+    .success {
+        color: #28a745;
+        font-size: 0.875rem;
+        margin: 0;
+    }
+</style>
+
+<script nonce="hiRW9WG08AyeJfb57NR6OA">
+    function loadEmailStatus() {
+        fetch('/api/users/me', { credentials: 'include' }).then(r => {
+            if (!r.ok) return;
+            return r.json();
+        }).then(user => {
+            if (!user) return;
+            document.getElementById('current-email').textContent = user.email || 'No email';
+            document.getElementById('new-email').value = user.email || '';
+
+            if (user.email_verified) {
+                document.getElementById('verification-status').innerHTML = '<span style="color: #28a745;">Verified</span>';
+                document.getElementById('verify-section').hidden = true;
+                document.getElementById('email-form').hidden = false;
+            } else {
+                document.getElementById('verification-status').innerHTML = '<span style="color: #dc3545;">Not verified</span>';
+                document.getElementById('verify-section').hidden = false;
+                document.getElementById('email-form').hidden = false;
+            }
+        });
+    }
+
+    async function init() {
+        const me = await fetch('/me').then(r => r.ok ? r.json() : null);
+        if (!me) { location.replace('/'); return; }
+        setupNav(me.id);
+        loadEmailStatus();
+    }
+
+    document.getElementById('send-verify-btn').addEventListener('click', async e => {
+        e.preventDefault();
+        const emailErr = document.getElementById('email-err');
+        const emailSuccess = document.getElementById('email-success');
+        const btn = e.target;
+        btn.disabled = true;
+
+        emailErr.hidden = true;
+        emailSuccess.hidden = true;
+
+        const res = await fetch('/api/users/me/email/send-verification', {
+            method: 'POST'
+        });
+
+        if (res.ok) {
+            emailSuccess.textContent = 'Verification email sent! If you don\'t see it, check your spam folder.';
+            emailSuccess.hidden = false;
+        } else {
+            const data = await res.json();
+            emailErr.textContent = data.detail || 'Failed to send verification email.';
+            emailErr.hidden = false;
+        }
+        btn.disabled = false;
+    });
+
+    document.getElementById('email-form').addEventListener('submit', async e => {
+        e.preventDefault();
+        const emailErr = document.getElementById('email-err');
+        const emailSuccess = document.getElementById('email-success');
+        const btn = e.target.querySelector('button');
+        const email = e.target.email.value.trim();
+        const password = e.target.password.value;
+
+        emailErr.hidden = true;
+        emailSuccess.hidden = true;
+        btn.disabled = true;
+
+        const res = await fetch('/api/users/me/email', {
+            method: 'PATCH',
+            headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+            body: new URLSearchParams({ email, password }),
+        });
+
+        if (res.ok) {
+            const data = await res.json();
+            emailSuccess.textContent = data.detail;
+            emailSuccess.hidden = false;
+            e.target.reset();
+            loadEmailStatus();
+        } else {
+            const data = await res.json();
+            emailErr.textContent = data.detail || 'Failed to update email.';
+            emailErr.hidden = false;
+        }
+        btn.disabled = false;
+    });
+
+    document.getElementById('password-form').addEventListener('submit', async e => {
+        e.preventDefault();
+        const err = document.getElementById('password-err');
+        const success = document.getElementById('password-success');
+        const btn = e.target.querySelector('button');
+
+        const currentPassword = e.target.current_password.value;
+        const newPassword = e.target.new_password.value;
+        const confirmPassword = e.target.confirm_password.value;
+
+        err.hidden = true;
+        success.hidden = true;
+        btn.disabled = true;
+
+        if (newPassword !== confirmPassword) {
+            err.textContent = 'Passwords do not match.';
+            err.hidden = false;
+            btn.disabled = false;
+            return;
+        }
+
+        if (newPassword.length < 8) {
+            err.textContent = 'Password must be at least 8 characters.';
+            err.hidden = false;
+            btn.disabled = false;
+            return;
+        }
+
+        const res = await fetch('/api/users/me/password', {
+            method: 'PATCH',
+            headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+            body: new URLSearchParams({ current_password: currentPassword, new_password: newPassword }),
+        });
+
+        const data = await res.json();
+        if (res.ok) {
+            e.target.reset();
+            success.textContent = data.detail;
+            success.hidden = false;
+        } else {
+            err.textContent = data.detail || 'Failed to update password.';
+            err.hidden = false;
+        }
+        btn.disabled = false;
+    });
+
+    init();
+</script>
+
+
+<footer class="site-footer">
+    <div class="site-footer-links">
+        <a href="/terms">Terms of Service</a>
+        <a href="/privacy">Privacy Policy</a>
+        <a href="https://x.com/playvortexgame" target="_blank" rel="noopener">Twitter</a>
+    </div>
+</footer>
+
+<script nonce="hiRW9WG08AyeJfb57NR6OA">(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.nonce='hiRW9WG08AyeJfb57NR6OA';d.innerHTML="window.__CF$cv$params={r:'a1209ecc2b370039',t:'MTc4MjUyMzEzMg=='};var a=document.createElement('script');a.nonce='hiRW9WG08AyeJfb57NR6OA';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>

@@ -1,0 +1,28 @@
+{
+  "name": "vortex-project",
+  "version": "1.0.0",
+  "description": "",
+  "main": "src/index.js",
+  "type": "module",
+  "scripts": {
+    "start": "node --use-system-ca src/index.js",
+    "dev": "node --watch --use-system-ca src/index.js",
+    "dev:nodemon": "nodemon src/index.js",
+    "health": "node scripts/health-check.mjs",
+    "guild:scan": "node --use-system-ca scripts/guild-scan.mjs",
+    "gen:dictionary": "node scripts/gen-dictionary.mjs",
+    "gen:voice": "node scripts/gen-flavor-voice.mjs",
+    "gen:speech-ack": "node scripts/gen-speech-ack.mjs"
+  },
+  "dependencies": {
+    "chalk": "^5.6.2",
+    "discord.js": "^14.26.4",
+    "dotenv": "^17.4.2",
+    "express": "^5.2.1",
+    "gradient-string": "^3.0.0",
+    "node-fetch": "^3.3.2"
+  },
+  "devDependencies": {
+    "nodemon": "^3.1.9"
+  }
+}

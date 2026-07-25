@@ -1,0 +1,32 @@
+{
+  "users": {
+    "1131603159740072097": {
+      "displayName": "",
+      "messageCount": 2,
+      "pingAttempts": 0,
+      "pingWindowStart": 1783639451958,
+      "linkAsks": 0,
+      "welcomed": false,
+      "lastTrigger": "",
+      "lastLine": "",
+      "lastBotConvoAt": 0,
+      "lastSeen": 1783639454941,
+      "returnVisits": 0,
+      "quirkCount": 0,
+      "quirkHistory": [],
+      "topWords": {},
+      "lastSnippet": "",
+      "botReplyCount": 0
+    }
+  },
+  "server": {
+    "bootCount": 0,
+    "totalMessages": 2,
+    "lastBoot": null,
+    "hotTopics": [],
+    "memorableLines": [],
+    "masterSeen": {
+      "1131603159740072097": 1783639454942
+    }
+  }
+}

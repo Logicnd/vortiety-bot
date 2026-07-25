@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Vortex</title>
+    <link rel="icon" type="image/x-icon" href="/favicon.ico">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/auth.css?v=6f1f2f9f">
+    <script nonce="0p5FF8W-tdTyH7n25Gv_Nw">
+        function escapeHtml(s){return String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+    </script>
+    <script nonce="0p5FF8W-tdTyH7n25Gv_Nw" src="/js/fingerprint.js?v=6f1f2f9f"></script>
+    <script nonce="0p5FF8W-tdTyH7n25Gv_Nw" async src="https://www.googletagmanager.com/gtag/js?id=G-0GFT0YCFV9"></script>
+    <script nonce="0p5FF8W-tdTyH7n25Gv_Nw">window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-0GFT0YCFV9');</script>
+    
+</head>
+<body>
+
+    <a class="btn-discord" href="https://discord.gg/ncNzKqeJrh" target="_blank" rel="noopener">Discord</a>
+    <div class="wrap">
+        <div class="logo">Vortex</div>
+        <h1>Sign in</h1>
+        <p class="error" id="err" hidden></p>
+        <form id="form">
+            <div class="field">
+                <label for="username">Username</label>
+                <input id="username" name="username" autocomplete="username" required autofocus>
+            </div>
+            <div class="field">
+                <label for="password">Password</label>
+                <input id="password" name="password" type="password" autocomplete="current-password" required>
+            </div>
+            <button class="btn" type="submit">Sign in</button>
+        </form>
+        <div class="link-row">No account? <a href="/register">Create one</a></div>
+        <div class="link-row"><a href="/forgot-password">Forgot password?</a></div>
+    </div>
+    <script nonce="0p5FF8W-tdTyH7n25Gv_Nw">
+        const _next = new URLSearchParams(location.search).get('next');
+        const _dest = (_next && _next.startsWith('/') && !_next.startsWith('//')) ? _next : '/home';
+
+document.getElementById('form').addEventListener('submit', async e => {
+            e.preventDefault();
+            const err = document.getElementById('err');
+            const btn = e.target.querySelector('button');
+            btn.disabled = true;
+            err.hidden = true;
+
+            await window._fpReady;
+            const _loginParams = new URLSearchParams(new FormData(e.target));
+            _loginParams.set('fingerprint', window._fingerprint || '');
+            _loginParams.set('fp_token', window._fpToken || '');
+            const res = await fetch('/login', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+                body: _loginParams,
+            });
+
+            if (res.ok) {
+                location.replace(_dest);
+            } else {
+                const data = await res.json();
+                err.textContent = data.detail || 'Something went wrong.';
+                err.hidden = false;
+                btn.disabled = false;
+            }
+        });
+    </script>
+
+<script nonce="0p5FF8W-tdTyH7n25Gv_Nw">(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.nonce='0p5FF8W-tdTyH7n25Gv_Nw';d.innerHTML="window.__CF$cv$params={r:'a12081926c700039',t:'MTc4MjUyMTkzNQ=='};var a=document.createElement('script');a.nonce='0p5FF8W-tdTyH7n25Gv_Nw';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>

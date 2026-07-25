@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Vortex - Create account</title>
+    <link rel="icon" type="image/x-icon" href="/favicon.ico">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/auth.css?v=6f1f2f9f">
+    <script nonce="IV4dtm2vYHfOUojq5hZ6Fw">
+        function escapeHtml(s){return String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+    </script>
+    <script nonce="IV4dtm2vYHfOUojq5hZ6Fw" src="/js/fingerprint.js?v=6f1f2f9f"></script>
+    <script nonce="IV4dtm2vYHfOUojq5hZ6Fw" async src="https://www.googletagmanager.com/gtag/js?id=G-0GFT0YCFV9"></script>
+    <script nonce="IV4dtm2vYHfOUojq5hZ6Fw">window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-0GFT0YCFV9');</script>
+    
+<script nonce="IV4dtm2vYHfOUojq5hZ6Fw" src="https://cdn.jsdelivr.net/npm/profanity-cleaner@0.0.3/dist/profanity-cleaner.min.js"></script>
+<script nonce="IV4dtm2vYHfOUojq5hZ6Fw" src="https://js.hcaptcha.com/1/api.js" async defer></script>
+
+</head>
+<body>
+
+    <a class="btn-discord" href="https://discord.gg/ncNzKqeJrh" target="_blank" rel="noopener">Discord</a>
+    <div class="wrap">
+        <div class="logo">Vortex</div>
+        <h1>Create account</h1>
+        <p class="error" id="err" hidden></p>
+        <div id="sent" hidden>
+            <h2 style="margin-bottom:0.5rem;">Check your email</h2>
+            <p>We've sent a verification link to <strong id="sent-email"></strong>. Click it to finish creating your account.</p>
+            <p style="color:#777;font-size:0.85rem;margin-top:0.75rem;">The link expires in 24 hours. Didn't get it? Check your spam folder or try again.</p>
+        </div>
+        <form id="form">
+            <div class="field">
+                <label for="username">Username</label>
+                <input id="username" name="username" autocomplete="username" required autofocus>
+            </div>
+            <div class="field">
+                <label for="email">Email</label>
+                <input id="email" name="email" type="email" autocomplete="email" required>
+            </div>
+            <div class="field">
+                <label for="password">Password</label>
+                <input id="password" name="password" type="password" autocomplete="new-password" required>
+            </div>
+            <div class="field">
+                <label for="confirm">Confirm password</label>
+                <input id="confirm" name="confirm" type="password" autocomplete="new-password" required>
+            </div>
+            <div class="field field-checkbox">
+                <input id="agree" name="agree" type="checkbox" required>
+                <label for="agree">I agree to the <a href="/terms" target="_blank" rel="noopener">Terms of Service</a> and <a href="/privacy" target="_blank" rel="noopener">Privacy Policy</a>.</label>
+            </div>
+            <div class="h-captcha" data-sitekey="d828dd48-9286-4902-ab3c-39f0c9f8a4ec"></div>
+            <button class="btn" type="submit">Create account</button>
+        </form>
+        <div class="link-row">Already have an account? <a href="/">Sign in</a></div>
+    </div>
+    <script nonce="IV4dtm2vYHfOUojq5hZ6Fw">
+        fetch('/me').then(r => { if (r.ok) location.replace('/home'); });
+
+        document.getElementById('form').addEventListener('submit', async e => {
+            e.preventDefault();
+            const err = document.getElementById('err');
+            const btn = e.target.querySelector('button');
+            btn.disabled = true;
+            err.hidden = true;
+
+            if (e.target.password.value !== e.target.confirm.value) {
+                err.textContent = 'Passwords do not match.';
+                err.hidden = false;
+                btn.disabled = false;
+                return;
+            }
+
+            if (!e.target.agree.checked) {
+                err.textContent = 'You must agree to the Terms of Service and Privacy Policy.';
+                err.hidden = false;
+                btn.disabled = false;
+                return;
+            }
+
+            const username = e.target.username.value;
+            if (profanityCleaner.clean(username, { placeholder: '#' }).includes('#')) {
+                err.textContent = 'That username is not allowed.';
+                err.hidden = false;
+                btn.disabled = false;
+                return;
+            }
+
+            await window._fpReady;
+            const _regParams = new URLSearchParams(new FormData(e.target));
+            _regParams.set('fingerprint', window._fingerprint || '');
+            _regParams.set('fp_token', window._fpToken || '');
+            const res = await fetch('/register', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+                body: _regParams,
+            });
+
+            if (res.ok) {
+                document.getElementById('sent-email').textContent = e.target.email.value;
+                e.target.hidden = true;
+                document.querySelector('.link-row').hidden = true;
+                document.getElementById('sent').hidden = false;
+            } else {
+                const data = await res.json();
+                err.textContent = data.detail || 'Something went wrong.';
+                err.hidden = false;
+                btn.disabled = false;
+            }
+        });
+    </script>
+
+<script nonce="IV4dtm2vYHfOUojq5hZ6Fw">(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.nonce='IV4dtm2vYHfOUojq5hZ6Fw';d.innerHTML="window.__CF$cv$params={r:'a12081927c7b0039',t:'MTc4MjUyMTkzNQ=='};var a=document.createElement('script');a.nonce='IV4dtm2vYHfOUojq5hZ6Fw';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>

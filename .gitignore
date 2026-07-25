@@ -1,0 +1,17 @@
+node_modules/
+.env
+.env.*
+*.log
+.DS_Store
+
+# Runtime / secrets — never push
+data/temp/
+data/economy/
+data/chat-logs/
+data/sessions.json
+data/link-codes.json
+data/secrets.json
+data/flavor-memory.json
+data/dangerous-mode.json
+data/guild-inventory.json
+data/speech-quirks.json

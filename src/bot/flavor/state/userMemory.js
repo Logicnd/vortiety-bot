@@ -1,0 +1,23 @@
+/** Re-exports — all user memory now persists to disk. */
+export {
+  noteMessage,
+  noteMasterActivity,
+  bothMastersRecentlyActive,
+  recordOwnerPing,
+  getPingAttempts,
+  noteLinkAsk,
+  shouldWelcomeOnce,
+  pickNonRepeat,
+  setLastTrigger,
+  noteBotConvo,
+  isInBotConvo,
+  pruneMemory,
+  getUserDossier,
+  isReturningConvo,
+  recordQuirkRequest,
+  pushMemorableLine,
+  pickMemorableCallback,
+  bootFlavorMemory,
+  getMemoryStats,
+  flushMemory,
+} from "./flavorMemory.js";

@@ -1,0 +1,9 @@
+{
+  "watch": ["src", "data"],
+  "ext": "js,json",
+  "ignore": ["data/sessions.json", "data/link-codes.json"],
+  "delay": "1500",
+  "execMap": {
+    "js": "node --use-system-ca"
+  }
+}

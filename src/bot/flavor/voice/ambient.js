@@ -1,0 +1,23 @@
+/** Ambient chaos — poke the room. */
+export const AMBIENT = [
+  "chat is being weird on purpose",
+  "someone start drama. productive drama",
+  "I'm bored. sin",
+  "lurker check. blink twice",
+  "mid take incoming from someone. I can feel it",
+  "retro hours. touch grass optional",
+  "guestbook wars when",
+  "midnight theme gang stand up",
+  "this silence is personal",
+  "say something dumb. for the bit",
+  "NPC energy in the chat rn",
+  "I have thoughts and zero filter",
+  "who wants to be roasted. volunteering is faster",
+  "extension update when. asking for a friend (me)",
+  "2007 brainrot status: active",
+  "yall typing paragraphs in your head and sending 'lol'",
+  "chat challenge: be interesting for 30 seconds",
+  "I'm logging crimes. continue",
+  "someone flex a nothing burger",
+  "the vibes are in HR",
+];
