@@ -46,8 +46,12 @@ npm run health
 | `UPDATES_WEBHOOK_URL` | no | Webhook fallback for extension updates |
 | `DISCORD_INVITE` | no | Community invite (default: extension server) |
 | `VORTEX_URL` | no | playvortex base URL |
-| `VORTEX07_API_URL` | no | Vortex07 Vercel API base |
+| `VORTEX07_API_URL` | no | Vortex07 social API (likes/forum/DM) |
+| `VORTIETY_ECONOMY_URL` | no | Public VP API (`https://vortiety-economy.vercel.app`) |
+| `ECONOMY_SECRET` | yes* | HMAC secret — must match vortiety-economy Vercel env |
 | `OWNER_IDS` | no | Comma-separated Discord user IDs |
+
+\* Required for `/economy` commands against the cloud ledger. Deploy `economy-api/` as its own Vercel project with a **dedicated** Upstash `REDIS_URL` (never the forum Redis).
 
 **Discord Developer Portal → Bot → Privileged Gateway Intents:** enable **Server Members Intent** and **Message Content Intent** (needed for welcome events + misc chat reactions).
 

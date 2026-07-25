@@ -8,11 +8,16 @@ export default {
   apiKey: process.env.API_KEY || "your-secret-api-key",
   publicUrl: process.env.PUBLIC_URL || `http://localhost:${process.env.PORT || 3210}`,
   vortexUrl: process.env.VORTEX_URL || "https://playvortex.io",
-  // Social/rep API for Vortex07 extension features (NOT used for VP economy)
+  // Social/rep API (likes/forum/DM) — not used for VP
   vortex07ApiUrl: process.env.VORTEX07_API_URL || "https://vortex07-api.vercel.app",
-  vortex07VoteSecret: process.env.VORTEX07_VOTE_SECRET || "vortex07-vote-hmac-v2-5-0-playvortex",
-  // VP lives on this bot — publicUrl must be HTTPS when the extension chip binds
-  // e.g. PUBLIC_URL=https://your-vortiety-host.example
+  // Public VP ledger (separate Vercel + Upstash — never forum Redis)
+  vortietyEconomyUrl:
+    process.env.VORTIETY_ECONOMY_URL || "https://vortiety-economy.vercel.app",
+  // Must match ECONOMY_SECRET on the vortiety-economy Vercel project
+  economySecret:
+    process.env.ECONOMY_SECRET ||
+    process.env.VORTEX07_VOTE_SECRET ||
+    "vortex07-vote-hmac-v2-5-0-playvortex",
 
   discordInvite: process.env.DISCORD_INVITE || "https://discord.gg/bVq4fTeDVS",
   welcomeChannelId: process.env.WELCOME_CHANNEL_ID || "",
